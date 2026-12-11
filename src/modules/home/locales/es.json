@@ -274,6 +274,14 @@
       "stackLabel": "Tecnologías de Keel",
       "cta": "Ver cómo decide Keel"
     },
+    "ballast": {
+      "badge": "Código abierto · MIT",
+      "type": "Extensión VS Code",
+      "alt": "Resultados de Ballast en VS Code con archivos sin usar agrupados por módulo, su tipo y el motivo",
+      "description": "Encuentra los archivos y paquetes npm que tu proyecto ya no usa, explica por qué y deja quitarlos con confirmación, a la papelera y con opción de deshacer.",
+      "stackLabel": "Tecnologías de Ballast",
+      "cta": "Ver Ballast en el Marketplace"
+    },
     "nimbo": {
       "badge": "En vivo · Piura",
       "type": "Herramienta web",

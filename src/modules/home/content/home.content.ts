@@ -276,6 +276,21 @@ const keelToolShowcase = {
   actionKey: "portfolio.tool.cta",
 } as const satisfies PortfolioToolShowcaseContent;
 
+const ballastToolShowcase = {
+  name: "Ballast",
+  href: "https://marketplace.visualstudio.com/items?itemName=iamhenry.ballast-deadcode",
+  image: "/images/projects/ballast-results.webp",
+  imagePlaceholder:
+    "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAADAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgADAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A8skVcDjtTAq4zT5T0HsP5VGGNAH/2Q==",
+  stack: ["TypeScript", "VS Code API", "Vue 3", "Vite", "esbuild"],
+  badgeKey: "portfolio.ballast.badge",
+  typeKey: "portfolio.ballast.type",
+  altKey: "portfolio.ballast.alt",
+  descriptionKey: "portfolio.ballast.description",
+  stackLabelKey: "portfolio.ballast.stackLabel",
+  actionKey: "portfolio.ballast.cta",
+} as const satisfies PortfolioToolShowcaseContent;
+
 const nimboToolShowcase = {
   name: "Nimbo",
   href: "/rain",
@@ -293,6 +308,7 @@ const nimboToolShowcase = {
 
 export const portfolioToolShowcases: readonly PortfolioToolShowcaseContent[] = [
   keelToolShowcase,
+  ballastToolShowcase,
   nimboToolShowcase,
 ];
 

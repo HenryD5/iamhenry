@@ -5,6 +5,9 @@ import { PortfolioGroupHeading } from "./PortfolioGroupHeading";
 import { AppBrowserFrame } from "@/shared/components/app/AppBrowserFrame";
 import { AppIcon } from "@/shared/components/app/AppIcon";
 
+const ACTION_CLASS =
+  "btn btn--md mt-auto gap-[.6rem] self-start after:absolute after:inset-0 after:content-[''] focus-visible:text-white";
+
 export async function PortfolioToolShowcase() {
   const translate = await getTranslations("home");
 
@@ -57,13 +60,22 @@ export async function PortfolioToolShowcase() {
                   </li>
                 ))}
               </ul>
-              <Link
-                className="btn btn--md mt-auto gap-[.6rem] self-start after:absolute after:inset-0 after:content-[''] focus-visible:text-white"
-                href={tool.href}
-              >
-                {translate(tool.actionKey)}
-                <AppIcon name="arrow-right" />
-              </Link>
+              {tool.href.startsWith("http") ? (
+                <a
+                  className={ACTION_CLASS}
+                  href={tool.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {translate(tool.actionKey)}
+                  <AppIcon name="arrow-right" />
+                </a>
+              ) : (
+                <Link className={ACTION_CLASS} href={tool.href}>
+                  {translate(tool.actionKey)}
+                  <AppIcon name="arrow-right" />
+                </Link>
+              )}
             </div>
           </article>
         ))}
