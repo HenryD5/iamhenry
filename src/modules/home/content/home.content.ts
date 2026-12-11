@@ -261,7 +261,7 @@ export const portfolioCaseStudy = {
   ],
 } as const satisfies PortfolioCaseStudy;
 
-export const portfolioToolShowcase = {
+const keelToolShowcase = {
   name: "Keel",
   href: "/portafolio/keel",
   image: "/images/projects/keel-results.webp",
@@ -275,6 +275,26 @@ export const portfolioToolShowcase = {
   stackLabelKey: "portfolio.tool.stackLabel",
   actionKey: "portfolio.tool.cta",
 } as const satisfies PortfolioToolShowcaseContent;
+
+const nimboToolShowcase = {
+  name: "Nimbo",
+  href: "/rain",
+  image: "/images/projects/nimbo-map.webp",
+  imagePlaceholder:
+    "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAADAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgADAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A9Bg1LVl1GeC5gjW3Vj5bhyWPPcduK3JI/OKFsDawIOM0v2O3clmXJJJ6mrARV4FUwP/Z",
+  stack: ["Next.js", "MapLibre GL", "Open-Meteo", "NASA GIBS", "MET Norway"],
+  badgeKey: "portfolio.nimbo.badge",
+  typeKey: "portfolio.nimbo.type",
+  altKey: "portfolio.nimbo.alt",
+  descriptionKey: "portfolio.nimbo.description",
+  stackLabelKey: "portfolio.nimbo.stackLabel",
+  actionKey: "portfolio.nimbo.cta",
+} as const satisfies PortfolioToolShowcaseContent;
+
+export const portfolioToolShowcases: readonly PortfolioToolShowcaseContent[] = [
+  keelToolShowcase,
+  nimboToolShowcase,
+];
 
 export const portfolioAssistantShowcase = {
   name: "Asistentes virtuales",

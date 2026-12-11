@@ -4,7 +4,7 @@ Ficha: `docs/changes/2026-12-11-rain-nimbo.md`. Maqueta: `docs/boceto/rain.html`
 
 ## Ruta y layout
 
-- `src/app/rain/page.tsx` (fuera de `(site)`), delgada: `generateMetadata` desde el módulo (`noindex`), y
+- `src/app/rain/page.tsx` (fuera de `(site)`), delgada: `generateMetadata` desde el módulo (indexable; en el sitemap y enlazada desde la tarjeta del portafolio de la home, grupo «Herramientas»), y
   `<SiteLayout footerVariant="minimal" floatingContactTrigger={<ContactFloatingTriggerView />}><RainView header={<ContactAppHeaderView />} /></SiteLayout>`.
 - `SiteLayout` y `AppFooter` aceptan `footerVariant?: "full" | "minimal"` (por defecto `"full"`). `"minimal"` pinta solo la franja del copyright existente (`footer.copyright`), con la misma superficie oscura y el mismo contenedor.
 - Constante `RAIN_PATH = "/rain"` en `src/modules/rain/routes.ts`.

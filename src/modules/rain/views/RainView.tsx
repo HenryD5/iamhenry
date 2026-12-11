@@ -12,14 +12,11 @@ import { RAIN_PATH } from "../routes";
 import { getSenamhiAlerts } from "../services/senamhi";
 
 export function getRainMetadata(): Metadata {
-  return {
-    ...createPageMetadata({
-      title: messages.page.metadataTitle,
-      description: messages.page.metadataDescription,
-      path: RAIN_PATH,
-    }),
-    robots: { index: false, follow: false },
-  };
+  return createPageMetadata({
+    title: messages.page.metadataTitle,
+    description: messages.page.metadataDescription,
+    path: RAIN_PATH,
+  });
 }
 
 interface RainViewProps {

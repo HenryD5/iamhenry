@@ -45,45 +45,90 @@
         "emphasis": "Software Engineer",
         "answer": "con más de 5 años creando productos digitales, del backend al frontend. Hoy trabajo en Culqi y construyo BlueX, mi emprendimiento de agentes de IA. Antes lideré el frontend de Manzana Verde",
         "cards": {
-          "now": { "label": "Ahora", "value": "Senior Frontend Engineer" },
-          "company": { "label": "Empresa", "value": "Culqi" },
-          "experience": { "label": "Experiencia", "value": "+5 años" }
+          "now": {
+            "label": "Ahora",
+            "value": "Senior Frontend Engineer"
+          },
+          "company": {
+            "label": "Empresa",
+            "value": "Culqi"
+          },
+          "experience": {
+            "label": "Experiencia",
+            "value": "+5 años"
+          }
         }
       },
       "technologies": {
         "prompt": "¿Qué tecnologías usa?",
         "answer": "Su experiencia documentada reúne Vue, Nuxt, React, TypeScript, Tailwind CSS y JavaScript en frontend; PHP y Laravel en full stack. Para datos ha trabajado con MySQL, Power BI y Looker Studio.",
         "cards": {
-          "frontend": { "label": "Frontend", "value": "Vue · React" },
-          "backend": { "label": "Full stack", "value": "PHP · Laravel" },
-          "data": { "label": "Datos", "value": "Power BI" }
+          "frontend": {
+            "label": "Frontend",
+            "value": "Vue · React"
+          },
+          "backend": {
+            "label": "Full stack",
+            "value": "PHP · Laravel"
+          },
+          "data": {
+            "label": "Datos",
+            "value": "Power BI"
+          }
         }
       },
       "work": {
         "prompt": "¿Dónde ha trabajado?",
         "answer": "Hoy soy Senior Frontend Engineer en Culqi con Metrica. Antes trabajé para Culqi con Joyit, automaticé procesos en Purrfect Hire, lideré frontend en Manzana Verde, desarrollé y analicé datos en Paes Perú, y trabajé como freelance.",
         "cards": {
-          "now": { "label": "Ahora", "value": "Metrica · Culqi" },
-          "before": { "label": "Antes", "value": "Joyit · Culqi" },
-          "leadership": { "label": "Liderazgo", "value": "Manzana Verde" }
+          "now": {
+            "label": "Ahora",
+            "value": "Metrica · Culqi"
+          },
+          "before": {
+            "label": "Antes",
+            "value": "Joyit · Culqi"
+          },
+          "leadership": {
+            "label": "Liderazgo",
+            "value": "Manzana Verde"
+          }
         }
       },
       "projects": {
         "prompt": "Muéstrame proyectos",
         "answer": "He construido Shypper, Paes, Market Paes, un sitio para Spa y otro para Escuela, además de trabajos de agencia. En Manzana Verde participé en e-commerce, marketplace, cupones, puntos y métodos de pago; también hice MercadosYA.",
         "cards": {
-          "imports": { "label": "Importación", "value": "Shypper" },
-          "commerce": { "label": "Comercio", "value": "E-commerce" },
-          "marketplace": { "label": "Marketplace", "value": "MercadosYA" }
+          "imports": {
+            "label": "Importación",
+            "value": "Shypper"
+          },
+          "commerce": {
+            "label": "Comercio",
+            "value": "E-commerce"
+          },
+          "marketplace": {
+            "label": "Marketplace",
+            "value": "MercadosYA"
+          }
         }
       },
       "ai": {
         "prompt": "¿Qué hace con IA?",
         "answer": "Henry se presenta como AI enthusiast. Su experiencia documentada incluye automatización de procesos con webhooks y scripts, además de estructuración de datos y obtención de métricas para el negocio.",
         "cards": {
-          "venture": { "label": "Perfil", "value": "AI enthusiast" },
-          "focus": { "label": "Experiencia", "value": "Automatización" },
-          "flows": { "label": "Recursos", "value": "Webhooks · scripts" }
+          "venture": {
+            "label": "Perfil",
+            "value": "AI enthusiast"
+          },
+          "focus": {
+            "label": "Experiencia",
+            "value": "Automatización"
+          },
+          "flows": {
+            "label": "Recursos",
+            "value": "Webhooks · scripts"
+          }
         }
       }
     }
@@ -218,7 +263,7 @@
     "lead": "Una muestra de lo construido para clientes.",
     "groups": {
       "ai": "Agentes de IA",
-      "tools": "Herramientas para desarrolladores",
+      "tools": "Herramientas",
       "web": "Webs para clientes"
     },
     "tool": {
@@ -228,6 +273,14 @@
       "description": "Analiza vulnerabilidades de npm, calcula una versión mínima más segura y permite revisar riesgos, cambios y comandos antes de aprobar una actualización.",
       "stackLabel": "Tecnologías de Keel",
       "cta": "Ver cómo decide Keel"
+    },
+    "nimbo": {
+      "badge": "En vivo · Piura",
+      "type": "Herramienta web",
+      "alt": "Mapa de Nimbo con el departamento de Piura, el satélite en vivo, el clima de ahora y la lluvia prevista hora por hora",
+      "description": "La lluvia de Piura en un mapa y en tiempo real: satélite cada 10 minutos, probabilidad de lluvia y nubes hora por hora, rayos y avisos de SENAMHI explicados en lenguaje sencillo.",
+      "stackLabel": "Tecnologías de Nimbo",
+      "cta": "Ver la lluvia ahora"
     },
     "caseStudy": {
       "badge": "Hackatón Piura Innova",
@@ -262,12 +315,18 @@
         "alt": "Captura de Shypper",
         "description": "Plataforma de importación."
       },
-      "paes": { "alt": "Captura de Paes", "description": "Web de Paes Perú." },
+      "paes": {
+        "alt": "Captura de Paes",
+        "description": "Web de Paes Perú."
+      },
       "market": {
         "alt": "Captura de Market Paes",
         "description": "Proyecto de Paes Perú."
       },
-      "spa": { "alt": "Captura de Spa", "description": "Cliente: Preciosa." },
+      "spa": {
+        "alt": "Captura de Spa",
+        "description": "Cliente: Preciosa."
+      },
       "escuela": {
         "alt": "Captura de Escuela",
         "description": "Cliente: Preciosa."
