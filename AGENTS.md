@@ -2,7 +2,7 @@
 
 ## Proyecto y stack
 
-Web SSG con Next.js 16.4 App Router, React 19.3, TypeScript 6 estricto, Tailwind CSS 4, Ark UI React 5.39, next-intl 4, Zod 4, Vitest 5 y Testing Library. `@next/third-parties` se usa solo para GTM en el layout raíz. El blog usa Sanity como fuente remota exclusivamente desde el servidor. pnpm 9 y Node 22. Hay una única Server Action de contacto (Resend, Turnstile); no hay otra API, auth, store, TanStack Query ni MSW.
+Web SSG con Next.js 16.4 App Router, React 19.3, TypeScript 6 estricto, Tailwind CSS 4, Ark UI React 5.39, next-intl 4, Zod 4, Vitest 5 y Testing Library. `@next/third-parties` se usa solo para GTM en el layout raíz. El blog usa Sanity como fuente remota exclusivamente desde el servidor. pnpm 9 y Node 22. Hay una única Server Action de contacto (Resend, Turnstile) y un Route Handler GET `/rain/met-forecast` (respaldo del pronóstico de Nimbo); no hay otra API, auth, store, TanStack Query ni MSW.
 
 ## Arquitectura
 
@@ -75,7 +75,7 @@ Instalados para animación: `motion` 14, `gsap` 3.15.0 (con ScrollTrigger y Spli
 | Cuestionario oculto de repaso    | preguntas en `src/modules/study/content/quiz-questions.ts` y textos en `src/modules/study/locales/es.json`                   |
 | Ruta del cuestionario de repaso  | `src/app/repaso-contable/page.tsx`, con `noindex`, sin sitemap ni enlaces                                                    |
 
-Wrappers disponibles: `UiTabs`, `UiCarousel`, `UiDrawer`, `UiDialog`, `UiField`, `UiRadioGroup`, `UiToast`. El módulo patrón es `src/modules/home/`, especialmente la cadena de Experiencia: types → content → utils → components. Orden para nuevos módulos: types → content → service/DTO/adapter si aplica → keys → hooks → store si aplica → components → view → ruta delgada.
+Wrappers disponibles: `UiTabs`, `UiCarousel`, `UiDrawer`, `UiDialog`, `UiField`, `UiRadioGroup`, `UiSelect`, `UiToast`. El módulo patrón es `src/modules/home/`, especialmente la cadena de Experiencia: types → content → utils → components. Orden para nuevos módulos: types → content → service/DTO/adapter si aplica → keys → hooks → store si aplica → components → view → ruta delgada.
 
 ## Calidad y flujo
 
