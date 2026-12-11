@@ -22,8 +22,6 @@ import { useDeviceLocation } from "../hooks/use-device-location";
 import { usePointForecast } from "../hooks/use-point-forecast";
 import messages from "../locales/es.json";
 import type {
-  CloudGrid,
-  GridForecast,
   SenamhiAlert,
   RainLevel,
   SelectedPoint,
@@ -40,6 +38,10 @@ import {
   LightningSetterContext,
   type LightningByDepartment,
 } from "./lightning-context";
+import {
+  MapDataSetterContext,
+  type MapDataByDepartment,
+} from "./map-data-context";
 import { RainLiveStatus } from "./RainLiveStatus";
 import type { MapMode } from "./RainMap";
 import { RainNowPanel } from "./RainNowPanel";
@@ -58,11 +60,11 @@ const RainMap = dynamic(
 
 interface RainToolProps {
   intro: ReactNode;
-  grids: Readonly<Record<string, GridForecast | null>>;
-  cloudGrids: Readonly<Record<string, CloudGrid | null>>;
   alerts: Readonly<Record<string, readonly SenamhiAlert[] | null>>;
   /** Carga de rayos por streaming (componente de servidor en un Suspense). */
   lightningSlot: ReactNode;
+  /** Rejillas de lluvia y nubes por streaming (servidor en un Suspense). */
+  mapDataSlot: ReactNode;
 }
 
 // «Sin lluvia» no se pinta en el mapa: la leyenda solo lleva los tres colores.
@@ -101,10 +103,9 @@ function getInitialPoint(): SelectedPoint {
 
 export function RainTool({
   intro,
-  grids,
-  cloudGrids,
   alerts,
   lightningSlot,
+  mapDataSlot,
 }: RainToolProps) {
   const router = useRouter();
   const [departmentId, setDepartmentId] = useState(DEFAULT_DEPARTMENT.id);
@@ -131,6 +132,7 @@ export function RainTool({
   const [lightning, setLightning] = useState<LightningByDepartment | null>(
     null,
   );
+  const [mapData, setMapData] = useState<MapDataByDepartment | null>(null);
 
   const department =
     ENABLED_DEPARTMENTS.find((item) => item.id === departmentId) ??
@@ -138,7 +140,7 @@ export function RainTool({
   const province =
     department.provinces.find((item) => item.id === point.provinceId) ??
     department.provinces[0];
-  const grid = grids[department.id] ?? null;
+  const grid = mapData?.grids[department.id] ?? null;
   const departmentLightning = lightning?.[department.id] ?? null;
   const { status, forecast, source, syncedAt, isQuotaExceeded } =
     usePointForecast(point.lat, point.lon);
@@ -271,7 +273,7 @@ export function RainTool({
       case "outside":
         return formatMessage(messages.messages.outsideDepartment, values);
       case "idle":
-        return grid ? "" : messages.messages.gridError;
+        return !mapData || grid ? "" : messages.messages.gridError;
     }
   }
 
@@ -284,6 +286,9 @@ export function RainTool({
       <LightningSetterContext value={setLightning}>
         {lightningSlot}
       </LightningSetterContext>
+      <MapDataSetterContext value={setMapData}>
+        {mapDataSlot}
+      </MapDataSetterContext>
       <RainPicker
         department={department}
         provinceId={province.id}
@@ -317,7 +322,7 @@ export function RainTool({
               bounds={department.bounds}
               outline={department.outline}
               grid={grid}
-              cloudGrid={cloudGrids[department.id] ?? null}
+              cloudGrid={mapData?.cloudGrids[department.id] ?? null}
               hourIndex={hourIndex}
               point={point}
               mode={mapMode}

@@ -4,12 +4,11 @@ import { Suspense, type ReactNode } from "react";
 import { AppContainer } from "@/shared/components/app/AppContainer";
 import { createPageMetadata } from "@/shared/seo/metadata";
 import { RainLightningData } from "../components/RainLightningData";
+import { RainMapData } from "../components/RainMapData";
 import { RainTool } from "../components/RainTool";
 import { ENABLED_DEPARTMENTS } from "../content/departments";
 import messages from "../locales/es.json";
 import { RAIN_PATH } from "../routes";
-import { getCloudGrid } from "../services/cloud-grid";
-import { getRainGrid } from "../services/rain-grid";
 import { getSenamhiAlerts } from "../services/senamhi";
 
 export function getRainMetadata(): Metadata {
@@ -28,20 +27,6 @@ interface RainViewProps {
 }
 
 export async function RainView({ header }: RainViewProps) {
-  const gridEntries = await Promise.all(
-    ENABLED_DEPARTMENTS.map(
-      async (department) =>
-        [department.id, await getRainGrid(department.id)] as const,
-    ),
-  );
-  const grids = Object.fromEntries(gridEntries);
-  const cloudEntries = await Promise.all(
-    ENABLED_DEPARTMENTS.map(
-      async (department) =>
-        [department.id, await getCloudGrid(department.id)] as const,
-    ),
-  );
-  const cloudGrids = Object.fromEntries(cloudEntries);
   const alertEntries = await Promise.all(
     ENABLED_DEPARTMENTS.map(
       async (department) =>
@@ -56,8 +41,11 @@ export async function RainView({ header }: RainViewProps) {
       <main id="main-content" className="pt-16 max-md:pt-14">
         <AppContainer>
           <RainTool
-            grids={grids}
-            cloudGrids={cloudGrids}
+            mapDataSlot={
+              <Suspense fallback={null}>
+                <RainMapData />
+              </Suspense>
+            }
             alerts={alerts}
             lightningSlot={
               <Suspense fallback={null}>
