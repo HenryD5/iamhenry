@@ -6,8 +6,23 @@ import { AppContainer } from "./AppContainer";
 import { AppIcon } from "./AppIcon";
 import { UiTooltip } from "@/shared/components/ui/UiTooltip";
 
-export async function AppFooter() {
+interface AppFooterProps {
+  variant?: "full" | "minimal";
+}
+
+export async function AppFooter({ variant = "full" }: AppFooterProps) {
   const translate = await getTranslations("shared");
+  if (variant === "minimal") {
+    return (
+      <footer data-surface="light" data-motion-section="footer">
+        <AppContainer>
+          <div className="border-line bg-surface text-caption text-fg-muted relative flex border-t pt-[1.6rem] pb-8 max-md:pb-22">
+            <span>{translate("footer.copyright")}</span>
+          </div>
+        </AppContainer>
+      </footer>
+    );
+  }
   const sections = [
     "question",
     "stack",
@@ -63,7 +78,7 @@ export async function AppFooter() {
               {sections.map((item) => (
                 <li className="m-0" key={item.href}>
                   <Link
-                    className="text-fg hover:text-(--accent-text) focus-visible:text-(--accent-text) no-underline transition-colors duration-[var(--duration-fast)]"
+                    className="text-fg no-underline transition-colors duration-[var(--duration-fast)] hover:text-(--accent-text) focus-visible:text-(--accent-text)"
                     href={item.href}
                   >
                     {item.label}
@@ -80,7 +95,7 @@ export async function AppFooter() {
               <li className="m-0 flex items-center gap-[.7rem]">
                 <AppIcon name="email" />
                 <a
-                  className="text-fg hover:text-(--accent-text) focus-visible:text-(--accent-text) break-all no-underline transition-colors duration-[var(--duration-fast)]"
+                  className="text-fg break-all no-underline transition-colors duration-[var(--duration-fast)] hover:text-(--accent-text) focus-visible:text-(--accent-text)"
                   href={`mailto:${siteConfig.person.email}`}
                 >
                   {siteConfig.person.email}
@@ -89,7 +104,7 @@ export async function AppFooter() {
               <li className="m-0 flex items-center gap-[.7rem]">
                 <AppIcon name="linkedin" />
                 <a
-                  className="text-fg hover:text-(--accent-text) focus-visible:text-(--accent-text) no-underline transition-colors duration-[var(--duration-fast)]"
+                  className="text-fg no-underline transition-colors duration-[var(--duration-fast)] hover:text-(--accent-text) focus-visible:text-(--accent-text)"
                   href={siteConfig.person.linkedIn}
                 >
                   {translate("footer.linkedIn")}

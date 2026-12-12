@@ -7,9 +7,11 @@ import { siteConfig } from "@/shared/config/site";
 export async function SiteLayout({
   children,
   floatingContactTrigger,
+  footerVariant = "full",
 }: Readonly<{
   children: React.ReactNode;
   floatingContactTrigger: React.ReactNode;
+  footerVariant?: "full" | "minimal";
 }>) {
   const translate = await getTranslations("shared");
   return (
@@ -26,7 +28,7 @@ export async function SiteLayout({
           {translate("noScript", { email: siteConfig.person.email })}
         </p>
       </noscript>
-      <AppFooter />
+      <AppFooter variant={footerVariant} />
       <AppFloatingContact contactTrigger={floatingContactTrigger} />
       <UiToaster
         label={translate("toast.label")}

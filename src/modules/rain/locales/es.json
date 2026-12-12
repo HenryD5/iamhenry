@@ -1,0 +1,190 @@
+{
+  "page": {
+    "metadataTitle": "Nimbo: la lluvia de tu zona en un mapa",
+    "metadataDescription": "Nimbo muestra la probabilidad de lluvia hora por hora y día por día en un mapa, con datos de Open-Meteo.",
+    "title": "Nimbo",
+    "lead": "La lluvia de tu zona, hora por hora y en un mapa.",
+    "noScript": "Nimbo necesita JavaScript para dibujar el mapa y cargar el pronóstico."
+  },
+  "live": {
+    "connecting": "Conectando…",
+    "justNow": "En vivo · actualizado hace instantes",
+    "minutesAgo": "En vivo · actualizado hace {minutes} min"
+  },
+  "picker": {
+    "label": "Ubicación",
+    "department": "Departamento",
+    "province": "Provincia",
+    "soon": "(pronto)",
+    "myLocation": "Mi ubicación"
+  },
+  "messages": {
+    "requesting": "Pidiendo tu ubicación…",
+    "tracking": "Siguiendo tu ubicación en vivo.",
+    "denied": "No diste permiso de ubicación. Elige tu provincia.",
+    "unavailable": "Tu navegador no ofrece ubicación.",
+    "failed": "No se pudo obtener tu ubicación.",
+    "outsideDepartment": "Estás fuera de {department}. Por ahora Nimbo solo cubre {department}.",
+    "onlyCovers": "Por ahora Nimbo solo cubre {department}.",
+    "gridError": "No se pudo dibujar el mapa de lluvia. Se reintentará."
+  },
+  "map": {
+    "section": "Mapa de lluvia",
+    "label": "Mapa de probabilidad de lluvia",
+    "attribution": "© OpenStreetMap · OpenFreeMap · Open-Meteo · MET Norway · geoBoundaries · NASA GIBS / NOAA GOES (ABI, GLM)",
+    "pin": "Punto elegido",
+    "legendLabel": "Leyenda",
+    "satelliteTime": "Satélite · {time} (hace {minutes} min)",
+    "satelliteLoading": "Cargando imagen del satélite…",
+    "lightning": "Rayos",
+    "lightningLabel": "Mostrar los rayos detectados por satélite",
+    "lightningNone": "Sin rayos en los últimos 10 min · hasta las {time}",
+    "lightningOne": "1 rayo en los últimos 10 min · hasta las {time}",
+    "lightningMany": "{count} rayos en los últimos 10 min · hasta las {time}",
+    "lightningError": "No se pudieron cargar los rayos",
+    "lightningLoading": "Buscando rayos de los últimos 10 min…",
+    "modeLabel": "Qué mostrar en el mapa",
+    "modeNow": "Ahora",
+    "modeForecast": "Pronóstico",
+    "cloudLevels": {
+      "clouds": "Nubes",
+      "rain": "Lluvia",
+      "heavy": "Lluvia fuerte",
+      "storm": "Tormenta"
+    },
+    "playLabel": "Reproducir la última hora de nubes",
+    "pauseLabel": "Pausar la animación de nubes",
+    "forecastPlayLabel": "Reproducir el pronóstico hora por hora",
+    "forecastPauseLabel": "Pausar el pronóstico",
+    "forecastHourLabel": "Hora del pronóstico en el mapa",
+    "forecastHour": "{time} · en {hours} h",
+    "forecastNow": "Ahora",
+    "forecastInHours": "En {hours} h",
+    "forecastClouds": "Nubes"
+  },
+  "levels": {
+    "none": "Sin lluvia",
+    "maybe": "Puede llover",
+    "likely": "Probable",
+    "almostSure": "Casi segura"
+  },
+  "sky": {
+    "clear": "Despejado",
+    "partlyCloudy": "Algo nublado",
+    "cloudy": "Nublado",
+    "fog": "Neblina",
+    "drizzle": "Llovizna",
+    "rain": "Lluvia",
+    "hail": "Granizo",
+    "storm": "Tormenta"
+  },
+  "wind": {
+    "soft": "suave",
+    "moderate": "moderado",
+    "strong": "fuerte",
+    "veryStrong": "muy fuerte"
+  },
+  "uv": {
+    "low": "bajo",
+    "moderate": "moderado",
+    "high": "alto",
+    "veryHigh": "muy alto"
+  },
+  "now": {
+    "now": "Ahora",
+    "atHour": "A las {hour}",
+    "whenAndPlace": "{when} · {place}",
+    "loading": "Cargando el pronóstico…",
+    "loadingWhen": "Cargando…",
+    "errorTitle": "No se pudo cargar el pronóstico",
+    "errorDetail": "Se reintentará en unos minutos.",
+    "nearPlace": "Cerca de {province}",
+    "yourLocation": "Tu ubicación",
+    "feelsLike": "Se siente {temperature}°",
+    "wind": "Viento {word}",
+    "uv": "UV {word}",
+    "raining": "Está lloviendo ahora",
+    "rainingDetail": "Sal con paraguas.",
+    "rainSoon": "Lleva paraguas: lluvia desde las {hour}",
+    "rainSoonDetail": "{probability} % de probabilidad.",
+    "mayRain": "{sky}. Podría caer algo",
+    "mayRainDetail": "Como mucho {probability} % en las próximas 12 horas.",
+    "dry": "{sky}. Sin lluvia a la vista",
+    "dryDetail": "Nada previsto en las próximas 12 horas.",
+    "hourHeadline": "{sky} · {probability} % de lluvia",
+    "hourWetDetail": "Mejor lleva paraguas a esa hora.",
+    "hourDryDetail": "Poca probabilidad de lluvia a esa hora.",
+    "quotaExceeded": "Hoy se agotaron las consultas gratis a Open-Meteo, la fuente del pronóstico. El pronóstico por horas y por días vuelve a las {time}",
+    "fallbackNotice": "Hoy se agotaron las consultas gratis a Open-Meteo. Mostramos el pronóstico del instituto meteorológico de Noruega (MET Norway): la probabilidad de lluvia es una estimación y no incluye la semana pasada. Open-Meteo vuelve a las {time}"
+  },
+  "timeline": {
+    "label": "Elegir hora del mapa"
+  },
+  "cards": {
+    "label": "Resumen",
+    "next": {
+      "label": "Próxima lluvia",
+      "none": "Nada a la vista",
+      "noneDetail": "Sin lluvia probable en 24 horas",
+      "now": "Ahora",
+      "today": "Hoy, {hour}",
+      "tomorrow": "Mañana, {hour}",
+      "detail": "{probability} % de probabilidad"
+    },
+    "past": {
+      "label": "Semana pasada",
+      "dry": "No llovió",
+      "detail": "Llovió {days} de 7 días · más el {day}",
+      "unavailable": "Sin datos en el pronóstico de respaldo"
+    },
+    "week": {
+      "label": "Próximos 7 días",
+      "similar": "Parecido a la semana pasada",
+      "more": "Más lluvia que la semana pasada (+{difference})",
+      "less": "Menos lluvia que la semana pasada (−{difference})",
+      "noComparison": "Lluvia prevista desde hoy"
+    },
+    "hot": {
+      "label": "Día más caluroso",
+      "today": "Hoy"
+    },
+    "loading": "–",
+    "error": "No se pudo cargar"
+  },
+  "forecast": {
+    "title": "Pronóstico",
+    "tabsLabel": "Vista del pronóstico",
+    "hours": "Por horas",
+    "days": "Por días",
+    "today": "Hoy",
+    "hoursLegend": "Probabilidad de lluvia de cada hora, próximas 24 horas",
+    "daysLegendPast": "Semana pasada: lluvia registrada",
+    "daysLegendFuture": "Desde hoy: lluvia prevista",
+    "loading": "Cargando el pronóstico…",
+    "error": "No se pudo cargar el pronóstico. Se reintentará en unos minutos.",
+    "hoursLegendEstimated": "Probabilidad estimada a partir de los milímetros previstos, próximas 24 horas"
+  },
+  "official": {
+    "title": "Avisos de SENAMHI para {department}",
+    "link": "Ver en SENAMHI",
+    "none": "SENAMHI no tiene avisos para {department} ahora.",
+    "error": "No se pudieron leer los avisos de SENAMHI. Revísalos en su web.",
+    "activeUntil": "Ya rige · hasta el {end}",
+    "upcoming": "Empieza el {start} · hasta el {end}",
+    "levels": {
+      "1": "Sin riesgo",
+      "2": "Amarillo · moderado",
+      "3": "Naranja · fuerte",
+      "4": "Rojo · extremo"
+    },
+    "kinds": {
+      "rain": "Lluvias",
+      "drizzle": "Llovizna",
+      "dayHeat": "Más calor de día",
+      "nightHeat": "Noches más calurosas",
+      "cold": "Frío",
+      "wind": "Viento fuerte",
+      "other": "Otro aviso"
+    }
+  }
+}

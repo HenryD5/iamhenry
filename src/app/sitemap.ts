@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getBlogSitemapEntries } from "@/modules/blog/utils/sitemap";
 import { KEEL_PATH, PURAFRUIT_PATH } from "@/modules/projects/routes";
+import { RAIN_PATH } from "@/modules/rain/routes";
 import { siteConfig } from "@/shared/config/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -29,6 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: new URL(KEEL_PATH, siteConfig.url).toString(),
       changeFrequency: "yearly",
       priority: 0.8,
+    },
+    {
+      url: new URL(RAIN_PATH, siteConfig.url).toString(),
+      // Nimbo muestra datos en vivo: cambia a diario.
+      changeFrequency: "daily",
+      priority: 0.7,
     },
     ...blogEntries,
   ];

@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // h5wasm carga su WebAssembly desde node_modules: no se empaqueta.
+  serverExternalPackages: ["h5wasm"],
   partialPrefetching: true,
   experimental: {
     serverActions: {
