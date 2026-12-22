@@ -18,7 +18,7 @@ export function AppNavLinks({ items }: AppNavLinksProps) {
   const activeHref = useActiveNavigation(hrefs);
 
   return (
-    <div className="hidden items-center gap-[1rem] md:flex">
+    <div className="hidden items-center gap-[1rem] max-xl:gap-0 lg:flex">
       {items.map((item) => {
         const isActive = item.href === activeHref;
         return (
@@ -26,7 +26,7 @@ export function AppNavLinks({ items }: AppNavLinksProps) {
             aria-current={
               isActive ? getNavigationAriaCurrent(item.href) : undefined
             }
-            className={`font-primary text-body-sm relative px-[.7rem] py-[.45rem] font-medium no-underline transition-colors duration-[var(--duration-fast)] motion-reduce:transition-none ${isActive ? "text-(--accent-text)" : "text-fg-muted hover:text-fg focus-visible:text-fg"}`}
+            className={`font-primary text-body-sm relative px-[.7rem] py-[.45rem] font-medium whitespace-nowrap no-underline transition-colors duration-[var(--duration-fast)] motion-reduce:transition-none ${isActive ? "text-(--accent-text)" : "text-fg-muted hover:text-fg focus-visible:text-fg"}`}
             key={item.href}
             href={item.href}
           >

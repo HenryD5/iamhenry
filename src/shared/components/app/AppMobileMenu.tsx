@@ -53,7 +53,7 @@ export function AppMobileMenu({
       headerStart={<AppBrandLogo label={brandLabel} asLink={false} />}
       trigger={
         <button
-          className="btn-icon btn-icon--md hidden max-md:!inline-grid max-md:!size-[var(--control-h-md)] max-md:shrink-0 max-md:!p-0"
+          className="btn-icon btn-icon--md hidden max-lg:!inline-grid max-md:!size-[var(--control-h-md)] max-md:shrink-0 max-md:!p-0"
           type="button"
           aria-label={menuLabel}
         >

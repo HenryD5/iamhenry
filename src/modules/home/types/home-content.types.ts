@@ -26,7 +26,6 @@ export interface PortfolioProject {
   imagePlaceholder: string;
   altKey: string;
   descriptionKey: string;
-  isPending?: boolean;
 }
 
 export interface PortfolioCaseStudy {

@@ -37,19 +37,10 @@ function ProjectCard({
             {translate("portfolio.type")}
           </span>
         </h3>
-        {project.isPending ? (
-          <p className="m-0">
-            <span className="font-primary text-caption text-fg-muted inline-flex items-center gap-2 rounded-full border border-dashed border-[color-mix(in_srgb,var(--fg)_34%,transparent)] px-[.8rem] py-[.35rem] leading-[1.3] font-medium">
-              {translate("portfolio.pending")}
-            </span>
-          </p>
-        ) : (
-          <p className="text-body-sm text-fg-muted m-0">
-            {translate(
-              project.descriptionKey as Parameters<typeof translate>[0],
-            )}
-          </p>
-        )}
+
+        <p className="text-body-sm text-fg-muted m-0">
+          {translate(project.descriptionKey as Parameters<typeof translate>[0])}
+        </p>
       </div>
     </article>
   );
