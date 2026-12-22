@@ -1,7 +1,10 @@
 import "server-only";
 
 import { cacheLife } from "next/cache";
-import { FAILED_FETCH_CACHE } from "../content/departments";
+import {
+  FAILED_FETCH_CACHE,
+  PRERENDER_FETCH_TIMEOUT_MS,
+} from "../content/departments";
 import type { SenamhiAlert } from "../types/rain.types";
 import {
   getSenamhiPageUrl,
@@ -16,7 +19,10 @@ async function getCachedSenamhiAlerts(
   // Un fallo se devuelve como null (la página muestra solo el enlace) y se
   // guarda un minuto; lanzar dentro de "use cache" rompería el build.
   try {
-    const response = await fetch(getSenamhiPageUrl(departmentId));
+    const response = await fetch(getSenamhiPageUrl(departmentId), {
+      cache: "no-store",
+      signal: AbortSignal.timeout(PRERENDER_FETCH_TIMEOUT_MS),
+    });
     if (!response.ok) throw new Error(`SENAMHI ${response.status}`);
     const alerts = toSenamhiAlerts(
       parseSenamhiRows(await response.text()),

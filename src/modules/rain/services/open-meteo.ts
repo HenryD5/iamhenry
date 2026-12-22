@@ -1,4 +1,8 @@
-import { HOURS_IN_FORECAST, HOURS_ON_MAP } from "../content/departments";
+import {
+  HOURS_IN_FORECAST,
+  HOURS_ON_MAP,
+  PRERENDER_FETCH_TIMEOUT_MS,
+} from "../content/departments";
 import {
   gridResponseSchema,
   pointForecastSchema,
@@ -43,6 +47,10 @@ async function fetchGridValues(
   const longitudes = points.map((point) => point.lon.toFixed(2)).join(",");
   const response = await fetch(
     `${FORECAST_URL}?latitude=${latitudes}&longitude=${longitudes}&hourly=${variable}&forecast_hours=${HOURS_ON_MAP}&timeformat=unixtime`,
+    {
+      cache: "no-store",
+      signal: AbortSignal.timeout(PRERENDER_FETCH_TIMEOUT_MS),
+    },
   );
   if (!response.ok) {
     throw new Error(`Open-Meteo ${response.status}`, {

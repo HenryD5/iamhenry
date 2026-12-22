@@ -57,6 +57,11 @@ export const CLOUD_GRID_STEP_DEGREES = 0.5;
 // Caché de un fallo (Open-Meteo, SENAMHI): el servidor reintenta al minuto.
 // `stale` y `expire` de 5 min o más para que siga en el prerender y en el armazón.
 export const FAILED_FETCH_CACHE = { stale: 300, revalidate: 60, expire: 600 };
+// Límite de las consultas que se hacen al compilar: si el servicio no responde
+// cuenta como fallo, antes de que Next corte el prerender y rompa el build.
+// Va siempre con `cache: "no-store"`: si queda una respuesta vieja en la caché
+// de fetch del build anterior, Next descarta la señal y el límite no se aplica.
+export const PRERENDER_FETCH_TIMEOUT_MS = 10_000;
 export const HOURS_IN_FORECAST = 24;
 // El índice 7 de `daily` es hoy: 0-6 son la semana pasada.
 export const TODAY_DAILY_INDEX = 7;
