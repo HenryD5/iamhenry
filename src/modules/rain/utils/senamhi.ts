@@ -1,19 +1,12 @@
-import {
-  SENAMHI_ALERTS_PAGE,
-  SENAMHI_BASE_URL,
-  SENAMHI_KIND_RULES,
-} from "../content/senamhi";
-import { senamhiRowsSchema, type SenamhiRow } from "../schemas/senamhi.schema";
+import { SENAMHI_ALERTS_URL, SENAMHI_KIND_RULES } from "../content/senamhi";
+import type {
+  SenamhiWarning,
+  SenamhiWarningDetail,
+} from "../schemas/senamhi.schema";
 import type { SenamhiAlert, SenamhiAlertKind } from "../types/rain.types";
 
-const ROWS_PATTERN = /var AVMET_FILAS = (\[[\s\S]*?\]);/;
-
-/** Lee las filas de avisos embebidas en el HTML de SENAMHI. */
-export function parseSenamhiRows(html: string): SenamhiRow[] {
-  const match = ROWS_PATTERN.exec(html);
-  if (!match?.[1]) throw new Error("SENAMHI: no se encontró AVMET_FILAS");
-  return senamhiRowsSchema.parse(JSON.parse(match[1]));
-}
+const ACTIVE_STATUS = "Vigente";
+const UPCOMING_STATUS = "Emitido";
 
 export function getSenamhiAlertKind(title: string): SenamhiAlertKind {
   return (
@@ -22,36 +15,40 @@ export function getSenamhiAlertKind(title: string): SenamhiAlertKind {
   );
 }
 
-/** Solo avisos vigentes o por empezar, del más grave al más leve. */
-export function toSenamhiAlerts(
-  rows: readonly SenamhiRow[],
-  departmentId: string,
-): SenamhiAlert[] {
-  return rows
-    .flatMap(([status, id, year, title, number, , start, end, , level]) => {
-      if (status !== "v" && status !== "e") return [];
-      const detailPage =
-        status === "v"
-          ? "aviso-meteorologico-vigente"
-          : "aviso-meteorologico-detalle";
-      const url = `${SENAMHI_BASE_URL}?p=${detailPage}&a=${year}&b=${encodeURIComponent(id)}&c=00&d=SENA&dp=${departmentId}`;
-      return [
-        {
-          id,
-          number: String(number),
-          title,
-          kind: getSenamhiAlertKind(title),
-          isActive: status === "v",
-          start,
-          end,
-          level,
-          url,
-        },
-      ];
-    })
-    .sort((a, b) => b.level - a.level || a.start.localeCompare(b.start));
+/** Vigente o por empezar, y no anulado. */
+export function isCurrentSenamhiWarning({
+  status,
+  cancelled,
+}: SenamhiWarning): boolean {
+  return !cancelled && (status === ACTIVE_STATUS || status === UPCOMING_STATUS);
 }
 
-export function getSenamhiPageUrl(departmentId: string): string {
-  return `${SENAMHI_BASE_URL}?p=${SENAMHI_ALERTS_PAGE}&dp=${departmentId}`;
+/** SENAMHI escribe los departamentos en mayúsculas y sin tildes ("LA LIBERTAD"). */
+export function coversDepartment(
+  { maps }: SenamhiWarningDetail,
+  departmentId: string,
+): boolean {
+  const departmentName = departmentId.replaceAll("-", " ").toUpperCase();
+  return maps.some(({ departments }) =>
+    departments.some(({ name }) => name === departmentName),
+  );
+}
+
+/** Del más grave al más leve; a igual nivel, primero el que empieza antes. */
+export function toSenamhiAlerts(
+  warnings: readonly SenamhiWarning[],
+): SenamhiAlert[] {
+  return warnings
+    .map(({ id, number, title, status, startDate, endDate, level }) => ({
+      id: String(id),
+      number: String(number),
+      title,
+      kind: getSenamhiAlertKind(title),
+      isActive: status === ACTIVE_STATUS,
+      start: startDate,
+      end: endDate,
+      level: level.code,
+      url: `${SENAMHI_ALERTS_URL}/${id}`,
+    }))
+    .sort((a, b) => b.level - a.level || a.start.localeCompare(b.start));
 }

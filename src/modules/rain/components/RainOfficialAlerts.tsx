@@ -1,13 +1,11 @@
 import { TriangleAlert } from "lucide-react";
-import { SENAMHI_LEVEL_CLASS } from "../content/senamhi";
+import { SENAMHI_ALERTS_URL, SENAMHI_LEVEL_CLASS } from "../content/senamhi";
 import messages from "../locales/es.json";
 import type { SenamhiAlert } from "../types/rain.types";
 import { formatMessage, formatShortDate } from "../utils/format";
-import { getSenamhiPageUrl } from "../utils/senamhi";
 
 interface RainOfficialAlertsProps {
   alerts: readonly SenamhiAlert[] | null;
-  departmentId: string;
   departmentName: string;
 }
 
@@ -29,10 +27,8 @@ function getDates(alert: SenamhiAlert): string {
 
 export function RainOfficialAlerts({
   alerts,
-  departmentId,
   departmentName,
 }: RainOfficialAlertsProps) {
-  const pageUrl = getSenamhiPageUrl(departmentId);
   const values = { department: departmentName };
 
   return (
@@ -53,7 +49,7 @@ export function RainOfficialAlerts({
         </h2>
         <a
           className="text-body-sm font-semibold text-(--accent-text)"
-          href={pageUrl}
+          href={SENAMHI_ALERTS_URL}
           target="_blank"
           rel="noopener noreferrer"
         >

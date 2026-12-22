@@ -482,7 +482,6 @@ export function RainTool({
       />
       <RainOfficialAlerts
         alerts={alerts[department.id] ?? null}
-        departmentId={department.id}
         departmentName={department.name}
       />
     </>

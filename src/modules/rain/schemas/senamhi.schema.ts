@@ -1,21 +1,41 @@
 import { z } from "zod";
 
-// Fila de AVMET_FILAS en la página de avisos de SENAMHI:
-// [estado, id, año, título, número, emisión, inicio, fin, horas, nivel].
-// Estado: "v" vigente, "e" emitido (por empezar), "" ya terminado.
-export const senamhiRowSchema = z.tuple([
-  z.string(),
-  z.string(),
-  z.number(),
-  z.string(),
-  z.union([z.number(), z.string()]),
-  z.string(),
-  z.string(),
-  z.string(),
-  z.union([z.number(), z.string()]),
-  z.number(),
-]);
+// Fechas de la lista: "21/12/2026 00:00 horas" -> "2026-12-21".
+const senamhiDateSchema = z
+  .string()
+  .regex(/^\d{2}\/\d{2}\/\d{4}/)
+  .transform((value) => value.slice(0, 10).split("/").reverse().join("-"));
 
-export const senamhiRowsSchema = z.array(senamhiRowSchema);
+const senamhiWarningSchema = z.object({
+  id: z.number(),
+  number: z.number(),
+  title: z.string(),
+  /** "Vigente", "Emitido" (por empezar) u otro ya terminado. */
+  status: z.string(),
+  cancelled: z.boolean(),
+  startDate: senamhiDateSchema,
+  endDate: senamhiDateSchema,
+  level: z.object({ code: z.number() }),
+});
 
-export type SenamhiRow = z.output<typeof senamhiRowSchema>;
+export const senamhiWarningsResponseSchema = z.object({
+  data: z.array(senamhiWarningSchema),
+});
+
+// El detalle trae un mapa por día, cada uno con los departamentos que abarca.
+export const senamhiWarningDetailResponseSchema = z.object({
+  data: z.object({
+    weatherWarning: z.object({
+      maps: z
+        .array(
+          z.object({ departments: z.array(z.object({ name: z.string() })) }),
+        )
+        .min(1),
+    }),
+  }),
+});
+
+export type SenamhiWarning = z.output<typeof senamhiWarningSchema>;
+export type SenamhiWarningDetail = z.output<
+  typeof senamhiWarningDetailResponseSchema
+>["data"]["weatherWarning"];
