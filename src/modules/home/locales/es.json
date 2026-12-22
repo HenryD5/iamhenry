@@ -133,6 +133,68 @@
       }
     }
   },
+  "services": {
+    "eyebrow": "Servicios",
+    "title": "Lo que puedo construir",
+    "accent": "para tu negocio.",
+    "lead": "Tres formas de trabajar juntos, cada una respaldada por proyectos que puedes revisar aquí mismo.",
+    "includesLabel": "Qué incluye",
+    "action": "Cuéntame tu proyecto",
+    "items": {
+      "assistants": {
+        "title": "Asistentes de IA para ventas y atención",
+        "description": "Para negocios que reciben muchas consultas. El asistente resuelve dudas, orienta la compra y atiende a toda hora.",
+        "includes": {
+          "knowledge": "Responde con la información y el tono de tu negocio",
+          "flows": "Se conecta con tus procesos mediante n8n",
+          "control": "Tu equipo supervisa y tiene la última palabra"
+        },
+        "proof": "Ver BioHuella, un agente con IA",
+        "actionLabel": "Cuéntame tu proyecto de asistentes de IA"
+      },
+      "web": {
+        "title": "Webs y tiendas en línea",
+        "description": "Para negocios que quieren presentarse bien, recibir consultas o vender por internet.",
+        "includes": {
+          "responsive": "Rápida y cómoda en celular y computadora",
+          "seo": "Preparada para aparecer en buscadores",
+          "sales": "Catálogo, cotización o métodos de pago"
+        },
+        "proof": "Ver webs para clientes",
+        "actionLabel": "Cuéntame tu proyecto de web o tienda en línea"
+      },
+      "frontend": {
+        "title": "Frontend senior para tu equipo",
+        "description": "Para startups y agencias que necesitan avanzar en un producto sin sumar una contratación fija.",
+        "includes": {
+          "stack": "Vue, Nuxt, React y Next.js con TypeScript",
+          "redesign": "Rediseños, migraciones y módulos nuevos",
+          "quality": "Código ordenado, probado y documentado"
+        },
+        "proof": "Ver mi experiencia",
+        "actionLabel": "Cuéntame tu proyecto de frontend"
+      }
+    },
+    "steps": {
+      "title": "Cómo trabajamos",
+      "talk": {
+        "title": "Conversamos",
+        "description": "Entiendo el problema y qué quieres lograr."
+      },
+      "proposal": {
+        "title": "Propuesta por escrito",
+        "description": "Alcance, plazo y precio claros antes de empezar."
+      },
+      "build": {
+        "title": "Avances por etapas",
+        "description": "Ves el producto funcionando mientras lo construyo."
+      },
+      "launch": {
+        "title": "Publicación",
+        "description": "Lo dejo en línea y te explico cómo usarlo."
+      }
+    }
+  },
   "stack": {
     "eyebrow": "Stack",
     "title": "Desarrollo de producto,",
@@ -320,7 +382,6 @@
       "cta": "Quiero uno para mi negocio"
     },
     "type": "Web",
-    "pending": "Descripción pendiente",
     "also": "También construí",
     "carouselLabel": "Otros productos construidos",
     "projectsLabel": "Proyectos del portafolio",
@@ -329,27 +390,27 @@
     "projects": {
       "shypper": {
         "alt": "Captura de Shypper",
-        "description": "Plataforma de importación."
+        "description": "Compras en tiendas de EE. UU. con entrega en Lima. La web explica el proceso en cuatro pasos y lleva a cotizar."
       },
       "paes": {
         "alt": "Captura de Paes",
-        "description": "Web de Paes Perú."
+        "description": "Loncheras y almuerzos para colegios. Presenta los planes, resuelve dudas y permite crear una cuenta."
       },
       "market": {
         "alt": "Captura de Market Paes",
-        "description": "Proyecto de Paes Perú."
+        "description": "Mercado en línea por categorías. El cliente arma su lista, deja sus datos y el equipo lo contacta."
       },
       "spa": {
         "alt": "Captura de Spa",
-        "description": "Cliente: Preciosa."
+        "description": "Salón y spa Preciosa, en Piura. Muestra servicios y precios, y facilita pedir una cita."
       },
       "escuela": {
         "alt": "Captura de Escuela",
-        "description": "Cliente: Preciosa."
+        "description": "Escuela de belleza Preciosa. Reúne los cursos, el equipo y el contacto en una sola página."
       },
       "agencia": {
         "alt": "Captura de Agencia",
-        "description": "Descripción pendiente"
+        "description": "Web de campaña hecha con una agencia, con manifiesto, test y material descargable."
       }
     },
     "built": {

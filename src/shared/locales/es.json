@@ -15,6 +15,7 @@
   },
   "navigation": {
     "label": "Navegación principal",
+    "services": { "href": "/#servicios", "label": "Servicios" },
     "stack": { "href": "/#stack", "label": "Stack" },
     "experience": { "href": "/#experiencia", "label": "Experiencia" },
     "portfolio": { "href": "/#portafolio", "label": "Portafolio" },
@@ -41,6 +42,7 @@
     "copyright": "© Copyright IamHenry.tech. Todos los derechos reservados.",
     "sections": {
       "question": { "href": "/#pregunta", "label": "Pregúntale a Henry" },
+      "services": { "href": "/#servicios", "label": "Servicios" },
       "stack": { "href": "/#stack", "label": "Stack" },
       "experience": { "href": "/#experiencia", "label": "Experiencia" },
       "portfolio": { "href": "/#portafolio", "label": "Portafolio" },

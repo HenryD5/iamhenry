@@ -18,16 +18,21 @@ export async function AppHeader({
   mobileContactTrigger,
 }: AppHeaderProps) {
   const translate = await getTranslations("shared");
-  const items = ["stack", "experience", "portfolio", "about", "blog"].map(
-    (key) => ({
-      href: translate(
-        `navigation.${key}.href` as Parameters<typeof translate>[0],
-      ),
-      label: translate(
-        `navigation.${key}.label` as Parameters<typeof translate>[0],
-      ),
-    }),
-  );
+  const items = [
+    "services",
+    "stack",
+    "experience",
+    "portfolio",
+    "about",
+    "blog",
+  ].map((key) => ({
+    href: translate(
+      `navigation.${key}.href` as Parameters<typeof translate>[0],
+    ),
+    label: translate(
+      `navigation.${key}.label` as Parameters<typeof translate>[0],
+    ),
+  }));
 
   return (
     <nav
@@ -36,17 +41,17 @@ export async function AppHeader({
       data-surface={surface}
       data-motion-section="header"
     >
-      <AppContainer className="grid grid-cols-[1fr_auto_1fr] items-center gap-[2.4rem] max-md:flex max-md:gap-1.5">
+      <AppContainer className="grid grid-cols-[1fr_auto_1fr] items-center gap-[2.4rem] max-xl:gap-4 max-lg:flex max-md:gap-1.5">
         <AppBrandLogo label={translate("brand")} />
         <AppNavLinks items={items} />
-        <div className="flex items-center gap-3 justify-self-end max-md:ms-auto max-md:gap-1.5">
+        <div className="flex items-center gap-3 justify-self-end max-lg:ms-auto max-md:gap-1.5">
           <AppThemeSwitch
             className="max-md:order-2"
             isCompact
             label={translate("theme.night")}
           />
           {contactTrigger}
-          <div className="max-md:order-3 md:hidden">
+          <div className="max-md:order-3 lg:hidden">
             <AppMobileMenu
               items={items}
               menuLabel={translate("menu.open")}

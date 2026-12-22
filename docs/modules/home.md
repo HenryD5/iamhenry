@@ -2,7 +2,7 @@
 
 ## Alcance
 
-Landing pública y estática en `/`. Referencias: `brief/home-desktop.png`, `brief/home-mobile.png`, `brief/structure.md`. `HomeView` compone las siete secciones completas más barra, pie y contacto flotante.
+Landing pública y estática en `/`. Referencias: `brief/home-desktop.png`, `brief/home-mobile.png`, `brief/structure.md`. `HomeView` compone las ocho secciones completas más barra, pie y contacto flotante.
 
 ## Entidades
 
@@ -20,6 +20,7 @@ No hay endpoints, DTO, adapter, servicio ni store: el contenido es local y está
 | ------------------ | ----------------------- | -------- | ------------------------------------------------------------------------------------------ |
 | Hero               | animada, en revisión    | —        | Un solo `h1`; trece tecnologías y órbita Motion progresiva                                 |
 | Pregúntale a Henry | construida, en revisión | Tabs     | Cinco preguntas con respuesta; cuatro son provisionales (decisión del usuario, 2026-10-07) |
+| Servicios          | construida, en revisión | —        | Tres ofertas con prueba enlazada y cuatro pasos; sin precios ni testimonios hasta tenerlos |
 | Stack              | construida, en revisión | —        | Tres facetas y superficie oscura                                                           |
 | Experiencia        | rediseñada, en revisión | Drawer   | Tres cifras, cargo actual, trayectoria completa y Educación                                |
 | Portafolio         | construida, en revisión | Carousel | Seis proyectos; sin enlace hasta confirmación                                              |
@@ -28,10 +29,11 @@ No hay endpoints, DTO, adapter, servicio ni store: el contenido es local y está
 
 ## Contrato preparado para animación
 
-- `data-motion-section="hero|question|stack|experience|portfolio|about|closing"` identifica cada unidad de escena.
+- `data-motion-section="hero|question|services|stack|experience|portfolio|about|closing"` identifica cada unidad de escena.
 - `data-motion-section="header|footer|floating-contact"` identifica las piezas globales sin imponer una implementación de movimiento.
 - Hero: `hero-copy`, `hero-card`, `hero-orbit` y una instancia `hero-pill` por tecnología. Cada píldora conserva `data-ring`, `data-angle` y `data-depth`.
 - Pregunta: `assistant-panel`.
+- Servicios: una instancia `service-card` por oferta.
 - Stack: `stack-illustration`, una instancia `stack-card` por faceta y `stack-bars`.
 - Experiencia: `experience-stats`, una instancia `experience-stat` por cifra, `experience-current` y `experience-journey`.
 - Portafolio: `portfolio-ai` para el bloque de agentes de IA, con `portfolio-case-study` (Purafruit) y `portfolio-assistants`; `portfolio-tool` para la herramienta Keel; una instancia `portfolio-project` por proyecto, `portfolio-carousel`, una instancia `portfolio-built` por logro y `portfolio-built-icon` por icono.
@@ -64,4 +66,4 @@ Cada pieza está aislada de la estructura y el contenido de su sección. Un reem
 
 ## Pendientes de contenido
 
-Enlaces de proyectos, descripción de Agencia, cargo/fechas de BlueX, revisión de las cuatro respuestas provisionales del asistente y dominio definitivo.
+Precios y testimonios de Servicios, enlaces de proyectos, cargo/fechas de BlueX, revisión de las cuatro respuestas provisionales del asistente y dominio definitivo.

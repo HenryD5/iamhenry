@@ -25,6 +25,7 @@ export async function AppFooter({ variant = "full" }: AppFooterProps) {
   }
   const sections = [
     "question",
+    "services",
     "stack",
     "experience",
     "portfolio",
