@@ -290,6 +290,14 @@
       "stackLabel": "Tecnologías de Nimbo",
       "cta": "Ver la lluvia ahora"
     },
+    "aguaita": {
+      "badge": "Proyecto en equipo · Piura",
+      "type": "App web",
+      "alt": "Inicio de Aguaita con datos de ejemplo: calles cercanas marcadas como «No pasa», «Con cuidado» o «Pasa» y su ubicación en el mapa de Piura",
+      "description": "¿Pasa o no pasa? Los vecinos de Piura ven y reportan en video cómo están las calles durante las lluvias, con un estado simple y lo más cercano primero. Se instala en el celular y guarda el reporte si no hay señal.",
+      "stackLabel": "Tecnologías de Aguaita",
+      "cta": "Abrir Aguaita"
+    },
     "caseStudy": {
       "badge": "Hackatón Piura Innova",
       "type": "Agente IA",

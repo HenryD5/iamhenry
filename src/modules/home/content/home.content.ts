@@ -306,10 +306,26 @@ const nimboToolShowcase = {
   actionKey: "portfolio.nimbo.cta",
 } as const satisfies PortfolioToolShowcaseContent;
 
+const aguaitaToolShowcase = {
+  name: "Aguaita",
+  href: "https://aguaita.pe",
+  image: "/images/projects/aguaita-home.webp",
+  imagePlaceholder:
+    "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAADAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgADAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMABgYGBgYGCgYGCg4KCgoOEg4ODg4SFxISEhISFxwXFxcXFxccHBwcHBwcHCIiIiIiIicnJycnLCwsLCwsLCwsLP/bAEMBBwcHCwoLEwoKEy4fGh8uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLv/dAAQAAf/aAAwDAQACEQMRAD8A9L+GWnpceD9Jv5JrhGWL7izMIm2sRymcdua9F+1Hz47cxMN4Ykntj+dcb8MVCeAdHA7wZ/N2Nd2TVPcSP//Z",
+  stack: ["Vue 3", "TypeScript", "TanStack Query", "MapLibre GL", "PWA"],
+  badgeKey: "portfolio.aguaita.badge",
+  typeKey: "portfolio.aguaita.type",
+  altKey: "portfolio.aguaita.alt",
+  descriptionKey: "portfolio.aguaita.description",
+  stackLabelKey: "portfolio.aguaita.stackLabel",
+  actionKey: "portfolio.aguaita.cta",
+} as const satisfies PortfolioToolShowcaseContent;
+
 export const portfolioToolShowcases: readonly PortfolioToolShowcaseContent[] = [
   keelToolShowcase,
   ballastToolShowcase,
   nimboToolShowcase,
+  aguaitaToolShowcase,
 ];
 
 export const portfolioAssistantShowcase = {
