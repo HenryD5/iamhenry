@@ -71,7 +71,7 @@ src/modules/rain/
 
 ## Avisos de SENAMHI
 
-- SENAMHI no tiene API: su página `?p=aviso-meteorologico&dp={departamento}` trae los avisos en la variable `AVMET_FILAS`, que `utils/senamhi.ts` extrae y valida con Zod. `services/senamhi.ts` usa `"use cache"` con `cacheLife({ stale: 900, revalidate: 3600, expire: 21600 })`; un fallo no se guarda en la caché.
+- Fuente: la API pública que usa la web de SENAMHI, `servicios.senamhi.gob.pe/api/risks/weather-warnings` (desde el 2026-12-22; la página anterior con `AVMET_FILAS` ya no existe). La lista es nacional; los departamentos solo vienen en el detalle (`/{id}`), así que se pide el de cada aviso vigente o por empezar. Si falla uno, falla toda la lectura para no ocultar un aviso. El nivel es el del aviso completo, no el del departamento. `services/senamhi.ts` usa `"use cache"` con `cacheLife({ stale: 900, revalidate: 3600, expire: 21600 })`; un fallo se guarda solo un minuto.
 - Se muestran solo los vigentes y los emitidos por empezar, del más grave al más leve, en lenguaje sencillo: nivel (Amarillo · moderado, Naranja · fuerte, Rojo · extremo, con tokens `warning`/`danger`), tipo (Lluvias, Llovizna, Más calor de día, Noches más calurosas, Frío, Viento fuerte) y fechas («Ya rige · hasta el 14 dic.» o «Empieza el 12 dic. · hasta el 14 dic.»). Cada fila enlaza al aviso oficial; el título oficial va en `title`.
 - Sin avisos: «SENAMHI no tiene avisos para {departamento} ahora.»; si falla la lectura, un mensaje y el enlace «Ver en SENAMHI».
 

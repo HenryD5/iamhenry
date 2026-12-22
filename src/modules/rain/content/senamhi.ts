@@ -1,7 +1,9 @@
-// Avisos meteorológicos de SENAMHI. No tienen API: la página trae los avisos del
-// departamento (parámetro dp) en la variable AVMET_FILAS, que se lee en el servidor.
-export const SENAMHI_BASE_URL = "https://www.senamhi.gob.pe/";
-export const SENAMHI_ALERTS_PAGE = "aviso-meteorologico";
+// Avisos meteorológicos de SENAMHI: la API pública que usa su web. La lista es
+// nacional y no filtra; los departamentos solo vienen en el detalle (`/{id}`).
+export const SENAMHI_API_URL =
+  "https://servicios.senamhi.gob.pe/api/risks/weather-warnings";
+export const SENAMHI_ALERTS_URL =
+  "https://observatorio.senamhi.gob.pe/gestion-riesgo-desastres/avisos-meteorologicos";
 
 // Palabras del título oficial -> tipo de aviso en lenguaje sencillo (orden importa).
 export const SENAMHI_KIND_RULES = [
