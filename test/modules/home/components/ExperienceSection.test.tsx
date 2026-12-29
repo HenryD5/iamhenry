@@ -13,7 +13,7 @@ describe("ExperienceSection", () => {
     const serverHtml = renderToStaticMarkup(section);
     render(section);
 
-    expect(screen.getByText("+5")).toBeInTheDocument();
+    expect(screen.getByText("+7")).toBeInTheDocument();
     expect(screen.getByText("6")).toBeInTheDocument();
     expect(screen.getByText("1")).toBeInTheDocument();
     const trigger = screen.getByRole("button", {

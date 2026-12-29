@@ -43,7 +43,7 @@
       "who": {
         "prompt": "¿Quién es Henry?",
         "emphasis": "Software Engineer",
-        "answer": "con más de 5 años creando productos digitales, del backend al frontend. Hoy trabajo en Culqi y construyo BlueX, mi emprendimiento de agentes de IA. Antes lideré el frontend de Manzana Verde",
+        "answer": "con más de 7 años creando productos digitales, del backend al frontend. Hoy trabajo en Culqi y construyo BlueX, mi emprendimiento de agentes de IA. Antes lideré el frontend de Manzana Verde",
         "cards": {
           "now": {
             "label": "Ahora",
@@ -55,7 +55,7 @@
           },
           "experience": {
             "label": "Experiencia",
-            "value": "+5 años"
+            "value": "+7 años"
           }
         }
       },
@@ -226,7 +226,7 @@
   },
   "experience": {
     "eyebrow": "Experiencia",
-    "title": "Más de 5 años llevando productos",
+    "title": "Más de 7 años llevando productos",
     "accent": "de la idea a producción.",
     "description": "Lideré equipos de frontend y lancé e-commerce, marketplaces e integraciones de pago.",
     "today": "Hoy",

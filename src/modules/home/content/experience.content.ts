@@ -3,7 +3,7 @@ import type {
   ExperienceStage,
 } from "../types/experience.types";
 
-export const EXPERIENCE_YEARS = "+5";
+export const EXPERIENCE_YEARS = "+7";
 
 export const experienceMetrics = [
   { id: "years", labelKey: "experience.metrics.years" },
