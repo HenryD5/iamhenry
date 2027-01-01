@@ -43,7 +43,7 @@
       "who": {
         "prompt": "¿Quién es Henry?",
         "emphasis": "Software Engineer",
-        "answer": "con más de 5 años creando productos digitales, del backend al frontend. Hoy trabajo en Culqi y construyo BlueX, mi emprendimiento de agentes de IA. Antes lideré el frontend de Manzana Verde",
+        "answer": "con más de 7 años creando productos digitales, del backend al frontend. Hoy trabajo en el sector de pagos (Culqi) y construyo BlueX, mi emprendimiento de agentes de IA. Antes lideré el frontend de Manzana Verde",
         "cards": {
           "now": {
             "label": "Ahora",
@@ -55,7 +55,7 @@
           },
           "experience": {
             "label": "Experiencia",
-            "value": "+5 años"
+            "value": "+7 años"
           }
         }
       },
@@ -79,7 +79,7 @@
       },
       "work": {
         "prompt": "¿Dónde ha trabajado?",
-        "answer": "Hoy soy Senior Frontend Engineer en Culqi con Metrica. Antes trabajé para Culqi con Joyit, automaticé procesos en Purrfect Hire, lideré frontend en Manzana Verde, desarrollé y analicé datos en Paes Perú, y trabajé como freelance.",
+        "answer": "Hoy soy Senior Frontend Engineer en el sector de pagos (Culqi) con Metrica. Antes trabajé para Culqi con Joyit, automaticé procesos en Purrfect Hire, lideré frontend en Manzana Verde, desarrollé y analicé datos en Paes Perú, y trabajé como freelance.",
         "cards": {
           "now": {
             "label": "Ahora",
@@ -226,7 +226,7 @@
   },
   "experience": {
     "eyebrow": "Experiencia",
-    "title": "Más de 5 años llevando productos",
+    "title": "Más de 7 años llevando productos",
     "accent": "de la idea a producción.",
     "description": "Lideré equipos de frontend y lancé e-commerce, marketplaces e integraciones de pago.",
     "today": "Hoy",
@@ -304,12 +304,12 @@
       "joyit": {
         "period": "Ago. 2023 – dic. 2025",
         "title": "Mid Senior Frontend Developer",
-        "description": "Frontend para Culqi, con TypeScript y Tailwind CSS."
+        "description": "Frontend para el sector de pagos (Culqi), con TypeScript y Tailwind CSS."
       },
       "metrica": {
         "period": "Ene. 2026 – Actualidad",
         "title": "Senior Frontend Engineer",
-        "description": "Frontend con Vue.js y TypeScript."
+        "description": "Frontend para el sector de pagos (Culqi), con Vue.js y TypeScript."
       },
       "bluex": {
         "period": "Sin fechas",

@@ -13,7 +13,7 @@ describe("experience content", () => {
     );
     expect(experienceStages.find((stage) => stage.isVenture)?.id).toBe("bluex");
     expect(buildExperienceSummary(experienceStages, EXPERIENCE_YEARS)).toEqual({
-      years: "+5",
+      years: "+7",
       companies: 6,
       venture: 1,
     });
